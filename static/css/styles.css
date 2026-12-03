@@ -100,7 +100,16 @@ main {
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    transition: transform 0.3s, box-shadow 0.3s;
+       /*дополнить имеющий код, тем что ниже*/
+ opacity: 0;
+transform: translateY(20px);
+transition: opacity 0.5s ease, transform 0.5s ease;
+
+}
+/* Конечное состояние карточки (видима и на своем месте) */
+.card.visible {
+opacity: 0;
+transform: translateY(0);
 }
 
 .card:hover {
@@ -148,6 +157,7 @@ main {
 
 /* === ФОРМЫ === */
 .form-group {
+    position: relative;
     margin-bottom: 1.5rem;
 }
 
@@ -240,6 +250,25 @@ footer {
     max-height: 400px;
     object-fit: contain; /* Сохраняет пропорции картинки */
     margin: 20px auto;
-    border-radius: 8px;
+    border-radius: 8px; 
+}
+
+.error-message {
+    position: absolute;
+    top: 100%;          /* Ровно под полем ввода */
+    left: 0;
+    margin-top: 4px;    /* Небольшой отступ от поля */
+    
+    color: #ff4757;
+    font-size: 0.85rem;
+    
+    opacity: 0;             /* Скрыто по умолчанию */
+    transition: opacity 0.2s; /* Плавное появление */
+    pointer-events: none;     /* Чтобы ошибка не мешала кликать по элементам под ней */
+    z-index: 10;              /* Поверх следующего поля, если наедет */
+}
+
+.error-message.visible {
+    opacity: 1; /* Показываем ошибку, когда добавлен этот класс */
 }
 
