@@ -10,8 +10,10 @@
     <h2>{{ item.title }}</h2>
     <p>Год: {{ item.year }}</p>
     <p>Жанр: {{ item.genre }}</p>
-    <img src="{{ item.image_url }}" alt="{{ item.title }}">
-    <p>{{ item.description }}</p>
+    <<img src="${imageSrc}" alt="${item.title}" referrerpolicy="no-referrer"
+        onerror="this.onerror=null; this.src='${fallbackImage}';">
+
+        <p>{{ item.description }}</p>
 </div>
 <a href="{{ url_for('index') }}" class="btn">← Назад к каталогу</a>
 

@@ -13,6 +13,7 @@ async function loadItems() {
 // 2. Отрисовка карточек
 function renderItems(itemsToRender) {
     const grid = document.getElementById('items-grid');
+    if (!grid) return;
     grid.innerHTML = ''; // Очищаем сетку
 
     if (itemsToRender.length === 0) {
@@ -20,16 +21,24 @@ function renderItems(itemsToRender) {
         return;
     }
 
+    // Запасная картинка, если основная не загрузится или не указана
+    const fallbackImage = 'https://placehold.co';
+
     itemsToRender.forEach(item => {
-         const cardHTML = `
-       <a href="/item/${item.id}" class="card" style="text-decoration:none; color:inherit;">
- <img src="${item.image_url}" alt="${item.title}">
- <div class="card-content">
-<h3 class="card-title">${item.title}</h3>
-<p class="card-meta">${item.year} • ${item.genre}</p>
-<p class="card-meta-desc">${item.description}</p>
-</div>
-</a> 
+        const imageSrc = item.image_url && item.image_url.trim() !== '' ? item.image_url : fallbackImage;
+
+        const cardHTML = `
+            <a href="/item/${item.id}" class="card" style="text-decoration:none; color:inherit;">
+                <img src="${imageSrc}" 
+                     alt="${item.title}" 
+                     referrerpolicy="no-referrer"
+                     onerror="this.onerror=null; this.src='${fallbackImage}';">
+                <div class="card-content">
+                    <h3 class="card-title">${item.title}</h3>
+                    <p class="card-meta">${item.year} • ${item.genre}</p>
+                    <p class="card-meta-desc">${item.description}</p>
+                </div>
+            </a> 
         `;
         grid.innerHTML += cardHTML;
     });
@@ -40,6 +49,13 @@ function renderItems(itemsToRender) {
         setTimeout(() => card.classList.add('visible'), index * 100);
     });
 }
+// Возвращаем анимацию появления
+const newCards = grid.querySelectorAll('.card');
+newCards.forEach((card, index) => {
+    setTimeout(() => card.classList.add('visible'), index * 100);
+});
+
+
 
 // 3. Фильтрация и поиск
 function filterItems() {
@@ -52,11 +68,11 @@ function filterItems() {
 
     const filtered = allItems.filter(item => {
         const matchesSearch = item.title.toLowerCase().includes(query);
-        
+
         // Разбиваем жанры по запятой для точного поиска
         const itemGenres = item.genre ? item.genre.split(',').map(g => g.toLowerCase().trim()) : [];
         const matchesGenre = genre === '' || itemGenres.includes(genre.toLowerCase().trim());
-        
+
         return matchesSearch && matchesGenre;
     });
 
@@ -64,25 +80,48 @@ function filterItems() {
 }
 
 // 4. Запуск при загрузке страницы
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     loadItems();
-const searchInput = document.getElementById('search');
- if(searchInput) {
-searchInput.addEventListener('input',filterItems);
- }
+    const searchInput = document.getElementById('search');
+    if (searchInput) {
+        searchInput.addEventListener('input', filterItems);
+    }
 
 
-const genreSelect = document.getElementById('filter');
-if(genreSelect){
- genreSelect.addEventListener('change',filterItems);
- }
+    const genreSelect = document.getElementById('filter');
+    if (genreSelect) {
+        genreSelect.addEventListener('change', filterItems);
+    }
 });
+// Добавление картинок
+const genreImages = {
+    'экшен': '/static/images/action.jpg',
+    'стратегии': '/static/images/strategy.jpg',
+    'песочница': '/static/images/pesochnisa.jpg',
+    'симулятор': '/static/images/simulator.jpg',
+    
+};
+
+const defaultImage = '/static/images/default.jpg';
+
+function getGenreImage(genreText) {
+    if (!genreText) return defaultImage;
+    const firstGenre = genreText.split(',')[0].toLowerCase().trim();
+    return genreImages[firstGenre] || defaultImage;
+}
+if (
+    imageUrlInput.value &&
+    !/^(https?:\/\/|\/static\/)/.test(imageUrlInput.value.trim())
+) {
+    showError(imageUrlInput, 'Ссылка должна начинаться с http://, https:// или /static/');
+    isValid = false;
+}
 
 // 1. Функция показа ошибки в текстовом поле span
 function showError(fieldElement, message) {
     const parent = fieldElement.parentElement;
     const errorSpan = parent.querySelector('.error-message');
-    
+
     if (errorSpan) {
         errorSpan.textContent = message;
         errorSpan.classList.add('visible');
@@ -106,7 +145,7 @@ if (form) {
     form.addEventListener('submit', function (event) {
         // Отменяем стандартное поведение браузера (мгновенную перезагрузку)
         event.preventDefault();
-        
+
         // Очищаем старые ошибки перед новой проверкой
         clearErrors();
 
