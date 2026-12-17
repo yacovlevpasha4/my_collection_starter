@@ -8,29 +8,29 @@
 /* === ТЕМЫ (выбери одну и раскомментируй) === */
 :root {
     /*🎬 ТЕМА "КИНОТЕАТР" (темная, красная) */
-    --primary: #dc2626;
+    /*--primary: #dc2626;
     --bg: #111827;
     --card-bg: #1f2937;
-    --text: #f9fafb; 
+    --text: #f9fafb;/*
 
     /*📚 ТЕМА "БИБЛИОТЕКА" (теплая, бежевая)*/
-    /*--primary: #0e9219;
+   /* --primary: #0e9219;
     --bg: #fef3c7;
     --card-bg: #fffbeb;
-    --text: #132e24;*/
+    --text: #132e24;/*
 
-    /* 🎮 ТЕМА "ГЕЙМЕРСКАЯ" (неоновая, фиолетовая) 
+    /* 🎮 ТЕМА "ГЕЙМЕРСКАЯ" (неоновая, фиолетовая) */
     --primary: #8b5cf6;
     --bg: #0f172a;
     --card-bg: #1e293b;
-    --text: #e0e7ff; */
-
+    --text: #e0e7ff; 
+}
     /* ДЕФОЛТНАЯ ТЕМА (синяя) - оставь эту, если не выбрал */
     /*--primary: #3b82f6;
     --bg: #ffffff;
     --card-bg: #f3f4f6;
     --text: #1f2937;*/
-}
+
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
